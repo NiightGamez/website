@@ -1,10 +1,13 @@
 ---
 const currentYear = new Date().getFullYear();
 ---
-<footer class="w-full border-t border-slate-800/80 py-6 text-xs text-slate-500 font-mono mt-12 overflow-hidden">
+<footer class="w-full border-t border-slate-800/80 py-6 text-xs text-slate-500 font-mono mt-12 overflow-hidden print:hidden">
   <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-3 text-center md:text-left">
-    <div class="text-[11px] sm:text-xs md:whitespace-nowrap">
-      &copy; {currentYear} Michael Voorhies &bull; All Rights Reserved &bull; Self-hosted on Proxmox VE &bull; Built with Astro
+    <div class="text-[11px] sm:text-xs flex flex-wrap items-center justify-center md:justify-start gap-x-2 gap-y-1">
+      <span>&copy; {currentYear} Michael Voorhies &bull; All Rights Reserved &bull; Self-hosted on Proxmox VE</span>
+      <span class="text-slate-700">&bull;</span>
+      <a href="/terms" class="text-slate-400 hover:text-emerald-400 transition">[terms]</a>
+      <a href="/privacy" class="text-slate-400 hover:text-emerald-400 transition">[privacy]</a>
     </div>
     <div class="text-slate-600 flex items-center justify-center gap-2 whitespace-nowrap shrink-0 text-[11px] sm:text-xs">
       <span>PWR: AC [NOMINAL]</span>

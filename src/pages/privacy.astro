@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Privacy Policy | Michael Voorhies" currentPage="privacy">
+  <article class="max-w-3xl mx-auto py-2">
+    <header class="pb-6 border-b border-slate-800 mb-8">
+      <div class="inline-block px-2.5 py-0.5 mb-2 bg-emerald-950/60 border border-emerald-800/60 font-mono text-xs text-emerald-400 rounded">
+        &raquo; LEGAL_DOCUMENT // PRIVACY_POLICY
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-white font-mono tracking-tight mb-2">
+        Privacy Policy
+      </h1>
+      <p class="text-xs font-mono text-slate-400">
+        Last Updated: November 2026 &bull; Controller: Michael Voorhies ("NiightAP" / "NiightGamez")
+      </p>
+    </header>
+
+    <div class="text-slate-300 text-sm leading-relaxed space-y-6">
+      <p>
+        Your privacy is a foundational design principle across everything we build. We do <strong class="text-white">not</strong> sell user data, run behavioral ad networks, or inject hidden analytics trackers into our games, applications, or website.
+      </p>
+
+      <section class="space-y-4">
+        <h2 class="text-lg font-bold text-white font-mono border-b border-slate-800 pb-1.5">
+          1. What Information We Collect (And What We Don't)
+        </h2>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold text-emerald-400 font-mono">A. On Our Website (mvoorhies.com)</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong class="text-white">No Accounts or Ad Trackers:</strong> You do not need an account to browse our site, and we do not use third-party advertising cookies or cross-site tracking pixels.</li>
+            <li><strong class="text-white">Security &amp; Edge Telemetry:</strong> To keep the site online and protect against automated abuse, traffic routes through <strong class="text-white">Cloudflare</strong> (TLS encryption, WAF, and bot protection) and self-hosted web servers. Standard connection metadata—such as IP addresses, browser user-agents, and request timestamps—may be temporarily processed in server/edge security logs strictly for uptime, diagnostics, and DDoS mitigation.</li>
+            <li><strong class="text-white">Contact Inquiries:</strong> If you submit a message via <a href="/contact" class="text-emerald-400 hover:underline font-mono">/contact</a> (protected by Cloudflare Turnstile), the information you voluntarily provide is used solely to read and respond to your message.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold text-emerald-400 font-mono">B. In Our Games (e.g., Echo &amp; Ping)</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong class="text-white">Local Save Files Only:</strong> Game progress, settings, and save states are stored locally on your own device (e.g., <span class="font-mono text-xs bg-slate-900 px-1.5 py-0.5 rounded border border-slate-800">user://</span> application directories). We do not upload your gameplay telemetry or save files to a central server.</li>
+            <li><strong class="text-white">Optional Discord Rich Presence:</strong> If you run a game with Discord open on your PC, the game may communicate locally with your desktop Discord client via IPC to display your current level or status. No personal data is transmitted to us.</li>
+            <li><strong class="text-white">Third-Party Storefronts:</strong> If you download or purchase our games through platforms like <strong class="text-white">itch.io</strong> or <strong class="text-white">Steam</strong>, those platforms process payment, download, and crash/achievement data under their own respective privacy policies.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="text-sm font-bold text-emerald-400 font-mono">C. In Our Applications &amp; Peer-to-Peer Tools (e.g., NullPoint)</h3>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong class="text-white">Local-First &amp; Zero Central Storage:</strong> Our peer-to-peer and local-first utilities are designed to operate without central user databases. Cryptographic keys, local vaults, and message histories remain stored locally on your machine.</li>
+            <li><strong class="text-white">Network &amp; Tor / STUN Routing:</strong> Depending on the transport layer used by a given utility, connections are routed either over Tor v3 onion circuits (protecting network metadata) or via direct peer-to-peer / STUN NAT traversal (which inherently exposes your IP address only to the specific peers you choose to connect with).</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white font-mono border-b border-slate-800 pb-1.5">
+          2. Data Sharing &amp; Retention
+        </h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-white">Zero Data Sales:</strong> We never sell, rent, or trade your personal information to third parties.</li>
+          <li><strong class="text-white">Minimal Retention:</strong> Contact messages are retained only as long as necessary to handle your inquiry. Automated security and edge logs are rotated and purged routinely.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white font-mono border-b border-slate-800 pb-1.5">
+          3. Your Rights &amp; Choices
+        </h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li><strong class="text-white">Local Control:</strong> Because game saves and app vaults live on your local hardware, you have complete control to inspect, back up, or delete them at any time.</li>
+          <li><strong class="text-white">Data &amp; Removal Requests:</strong> If you have contacted us and wish to have your correspondence deleted, or if you have questions about how your data is handled, reach out via <a href="/contact" class="text-emerald-400 hover:underline font-mono">/contact</a>.</li>
+        </ul>
+      </section>
+
+      <section class="space-y-2">
+        <h2 class="text-lg font-bold text-white font-mono border-b border-slate-800 pb-1.5">
+          4. Children's Privacy &amp; Policy Updates
+        </h2>
+        <p>
+          Our website, games, and applications are not directed toward children under the age of 13, and we do not knowingly collect personal information from children. If we add new online features (such as optional cloud saves or multiplayer relays) in the future, we will update this Privacy Policy and the "Last Updated" date at the top of this page before those features go live.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

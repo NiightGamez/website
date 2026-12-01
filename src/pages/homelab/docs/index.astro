@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+const allDocs = (await getCollection('homelab_docs')).sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
+);
+
+// Collect unique categories for quick telemetry
+const categories = Array.from(new Set(allDocs.map(d => d.data.category)));
+---
+
+<BaseLayout title="Homelab Documentation & Field Notes" currentPage="homelab">
+  <div class="max-w-4xl mx-auto py-2">
+    
+    <!-- Top Header & Breadcrumb -->
+    <header class="mb-8 border-b border-slate-800/80 pb-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 bg-emerald-950/60 border border-emerald-800/60 font-mono text-xs text-emerald-400 rounded">
+          <span class="relative flex h-2 w-2">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          </span>
+          <span>RUNBOOKS // KNOWLEDGE_BASE</span>
+        </div>
+
+        <!-- Clean Return Button -->
+        <a 
+          href="/homelab" 
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-slate-900/80 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-emerald-400 font-mono text-xs rounded-lg transition group"
+        >
+          <span class="transition-transform group-hover:-translate-x-0.5">&larr;</span>
+          <span>Return to Topology</span>
+        </a>
+      </div>
+
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white font-mono">
+        Field Notes &amp; Infrastructure Docs
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400 mt-2 leading-relaxed font-sans">
+        Incident post-mortems, edge ingress routing, telemetry configurations, and kernel security setups from the lab.
+      </p>
+
+      <!-- Mini Telemetry Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-6 pt-5 border-t border-slate-800/60 font-mono text-xs">
+        <div class="p-2.5 bg-slate-900/50 border border-slate-800/80 rounded-lg">
+          <div class="text-slate-500 text-[10px] uppercase">Indexed Articles</div>
+          <div class="text-emerald-400 font-bold text-sm mt-0.5">{allDocs.length} ENTRIES</div>
+        </div>
+        <div class="p-2.5 bg-slate-900/50 border border-slate-800/80 rounded-lg">
+          <div class="text-slate-500 text-[10px] uppercase">Storage Tier</div>
+          <div class="text-slate-200 font-bold text-sm mt-0.5">LOCAL MARKDOWN</div>
+        </div>
+        <div class="p-2.5 bg-slate-900/50 border border-slate-800/80 rounded-lg col-span-2 sm:col-span-1">
+          <div class="text-slate-500 text-[10px] uppercase">Telemetry State</div>
+          <div class="text-emerald-400 font-bold text-sm mt-0.5">SYNCED // LIVE</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Docs List -->
+    <div class="space-y-3.5">
+      {allDocs.map((doc, idx) => (
+        <a
+          href={`/homelab/docs/${doc.id}`}
+          class="group block p-5 bg-slate-900/60 hover:bg-slate-900/90 border border-slate-800/80 hover:border-emerald-500/50 rounded-xl transition-all duration-150 relative card-hover"
+        >
+          <!-- Top Tag & Date Row -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2 font-mono text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-emerald-500/80 font-bold">#{String(idx + 1).padStart(2, '0')}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-[10px] font-mono text-emerald-400 uppercase tracking-wider">
+                {doc.data.category}
+              </span>
+            </div>
+            <span class="text-slate-500 text-[11px]">{doc.data.date}</span>
+          </div>
+
+          <!-- Title -->
+          <h2 class="text-base sm:text-lg font-bold text-white group-hover:text-emerald-300 transition-colors font-mono tracking-tight mb-2 flex items-center justify-between">
+            <span>{doc.data.title}</span>
+            <span class="text-slate-600 group-hover:text-emerald-400 group-hover:translate-x-1 transition-all text-sm ml-2 shrink-0">
+              &rarr;
+            </span>
+          </h2>
+
+          <!-- Summary -->
+          <p class="text-xs sm:text-sm text-slate-400 group-hover:text-slate-300 transition-colors leading-relaxed mb-3.5">
+            {doc.data.summary}
+          </p>
+
+          <!-- Hashtags -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-800/40">
+            {doc.data.tags.map((tag) => (
+              <span class="text-[10px] font-mono text-slate-500 group-hover:text-slate-400 bg-slate-950/60 px-1.5 py-0.5 rounded border border-slate-800/60">
+                #{tag}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))}
+    </div>
+
+  </div>
+</BaseLayout>

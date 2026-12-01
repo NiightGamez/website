@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const discordUrl = "https://discord.gg/jYWKxAGVcx";
+---
+
+<BaseLayout title="Discord Redirect // mvoorhies" currentPage="discord">
+  <head slot="head">
+    <meta http-equiv="refresh" content={`0;url=${discordUrl}`} />
+  </head>
+
+  <main class="min-h-[55vh] flex flex-col items-center justify-center font-mono text-center px-4">
+    <div class="bg-slate-900/90 border border-slate-800 p-8 rounded-xl max-w-md w-full shadow-2xl card-hover">
+      <!-- Terminal Status Pill -->
+      <div class="inline-flex items-center gap-2 px-3 py-1 bg-emerald-950/60 border border-emerald-800/60 text-emerald-400 text-xs rounded-full mb-5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span>GATEWAY_REDIRECT // 302</span>
+      </div>
+
+      <h1 class="text-white text-lg font-bold mb-2 tracking-tight">
+        CONNECTING TO DISCORD
+      </h1>
+      <p class="text-slate-400 text-xs mb-6 leading-relaxed">
+        Forwarding you to the server invite gateway...
+      </p>
+
+      <a
+        href={discordUrl}
+        class="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition duration-150 shadow-lg shadow-indigo-950/50 group"
+      >
+        <span>Open Discord Server</span>
+        <span class="group-hover:translate-x-0.5 transition-transform">→</span>
+      </a>
+
+      <p class="text-slate-600 text-[11px] mt-4">
+        Click above if your browser blocks auto-redirects.
+      </p>
+    </div>
+  </main>
+
+  <script define:vars={{ discordUrl }}>
+    window.location.replace(discordUrl);
+  </script>
+</BaseLayout>

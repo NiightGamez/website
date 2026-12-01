@@ -7,82 +7,88 @@ import Footer from '../components/Footer.astro';
 import ScrollProgress from '../components/ScrollProgress.astro';
 
 interface Props {
-  title: string;
+  title?: string;
   description?: string;
   currentPage?: string;
   image?: string;
+  imageAlt?: string;
+  type?: 'website' | 'profile' | 'article';
 }
 
-const { 
-  title, 
-  description = "Systems & Infrastructure Technologist • CompTIA Trifecta • Self-hosted homelab, Linux systems programming, and detection engineering.", 
+const SITE_URL = 'https://mvoorhies.com';
+
+const {
+  title = "Michael Voorhies",
+  description = 'Michael Voorhies (@NiightGamez) — Systems, networking & security labs, photography, and indie game dev.',
   currentPage,
-  image = "/og-preview.png"
+  image = '/og-preview.png',
+  imageAlt = `${title} — Michael Voorhies (mvoorhies.com)`,
+  type = 'website',
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, 'https://mvoorhies.com');
+const safeTitle = title || "Michael Voorhies";
+const fullTitle = safeTitle.includes('Michael Voorhies') ? safeTitle : `${safeTitle} | Michael Voorhies`;
+const canonicalURL = new URL(Astro.url.pathname, SITE_URL).toString();
+const absoluteImageURL = image.startsWith('http') ? image : new URL(image, SITE_URL).toString();
 ---
 <!doctype html>
-<html lang="en" class="overflow-x-hidden">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="canonical" href={canonicalURL} />
 
-    <title>{title} | Michael Voorhies</title>
-    <meta name="title" content={`${title} | Michael Voorhies`} />
+    <!-- Primary Meta Tags -->
+    <title>{fullTitle}</title>
+    <meta name="title" content={fullTitle} />
     <meta name="description" content={description} />
     <meta name="author" content="Michael Voorhies" />
 
-    <meta property="og:type" content="website" />
+    <!-- Open Graph (Discord, LinkedIn, iMessage, Slack, Facebook) -->
+    <meta property="og:site_name" content="Michael Voorhies" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:type" content={type} />
     <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={`${title} | Michael Voorhies`} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={absoluteImageURL} />
+    <meta property="og:image:secure_url" content={absoluteImageURL} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
-    <!-- Early Theme & CRT Evaluator -->
-    <script is:inline>
-      (function() {
-        const storedTheme = localStorage.getItem('theme-mode');
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (storedTheme === 'light' || (!storedTheme && !systemDark)) {
-          document.documentElement.classList.add('light');
-        } else {
-          document.documentElement.classList.remove('light');
-        }
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={absoluteImageURL} />
+    <meta name="twitter:image:alt" content={imageAlt} />
 
-        if (localStorage.getItem('crt-mode') === 'true') {
-          document.documentElement.classList.add('crt-active');
-        } else {
-          document.documentElement.classList.remove('crt-active');
-        }
-      })();
-    </script>
-
-    <style is:global>
-      html.crt-active body::before {
-        content: " ";
-        display: block;
-        position: fixed;
-        top: 0; left: 0; bottom: 0; right: 0;
-        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-        z-index: 40;
-        background-size: 100% 3px, 3px 100%;
-        pointer-events: none;
-        opacity: 0.6;
-      }
-    </style>
+    <!-- Person Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Michael Voorhies",
+      "alternateName": "NiightGamez",
+      "url": SITE_URL,
+      "sameAs": [
+        "https://github.com/NiightGamez",
+        "https://linkedin.com/in/michaelvoorhies",
+        "https://twitch.tv/niightgamez",
+        "https://youtube.com/@niightgamez"
+      ]
+    })} />
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
   </head>
-  <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 flex flex-col justify-between transition-colors duration-200 overflow-x-hidden">
+  <body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-emerald-500 selection:text-slate-950 flex flex-col justify-between">
     <ScrollProgress />
-
-    <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-in w-full">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-fade-in w-full">
       <TerminalHeader />
       <Navbar currentPage={currentPage} />
       <slot />
-    </main>
+    </div>
 
     <Footer />
     <CommandPalette />

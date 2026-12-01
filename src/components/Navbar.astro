@@ -3,10 +3,43 @@ const currentPath = Astro.url.pathname;
 ---
 <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-mono text-slate-400 mt-4 mb-8 print:hidden">
   <a href="/" class={`hover:text-emerald-400 transition ${currentPath === '/' ? 'text-emerald-400 font-bold' : ''}`}>[home]</a>
-  <a href="/portfolio" class={`hover:text-emerald-400 transition ${currentPath === '/portfolio' ? 'text-emerald-400 font-bold' : ''}`}>[portfolio]</a>
+
+  <!-- Portfolio with Games Dropdown -->
+  <div class="relative group inline-flex items-center" id="portfolio-nav-group">
+    <a 
+      href="/portfolio" 
+      class={`hover:text-emerald-400 transition py-1 ${currentPath === '/portfolio' || currentPath.startsWith('/echo-and-ping') ? 'text-emerald-400 font-bold' : ''}`}
+    >
+      [portfolio]
+    </a>
+    <button 
+      type="button" 
+      id="portfolio-toggle-btn" 
+      aria-label="Toggle projects and games menu" 
+      class="px-1 py-1 text-slate-500 hover:text-emerald-400 transition focus:outline-none cursor-pointer"
+    >
+      <span id="portfolio-arrow" class="text-[9px] inline-block transition-transform duration-150 group-hover:rotate-180">▾</span>
+    </button>
+
+    <!-- Sub-menu drawer -->
+    <div 
+      id="portfolio-dropdown" 
+      class="absolute left-0 top-full pt-1 hidden group-hover:block z-50 min-w-[165px]"
+    >
+      <div class="bg-slate-950/95 border border-slate-800 rounded p-1 shadow-2xl backdrop-blur font-mono text-xs space-y-0.5">
+        <a href="/echo-and-ping" class={`block px-2 py-1.5 rounded transition ${currentPath.startsWith('/echo-and-ping') ? 'text-cyan-400 bg-slate-900' : 'text-slate-400 hover:text-cyan-400 hover:bg-slate-900'}`}>
+          ▸ echo_&_ping
+        </a>
+        <a href="/homelab/docs/nullpoint-p2p-architecture" class="block px-2 py-1.5 text-slate-400 hover:text-purple-400 hover:bg-slate-900 rounded transition">
+          ▸ nullpoint_p2p
+        </a>
+      </div>
+    </div>
+  </div>
+
   <a href="/photos" class={`hover:text-emerald-400 transition ${currentPath === '/photos' ? 'text-emerald-400 font-bold' : ''}`}>[photos]</a>
   
-  <!-- Homelab with separate mobile tap toggle & desktop hover -->
+  <!-- Homelab with Dropdown -->
   <div class="relative group inline-flex items-center" id="homelab-nav-group">
     <a 
       href="/homelab" 
@@ -17,7 +50,7 @@ const currentPath = Astro.url.pathname;
     <button 
       type="button" 
       id="tools-toggle-btn" 
-      aria-label="Toggle tools menu" 
+      aria-label="Toggle homelab menu" 
       class="px-1 py-1 text-slate-500 hover:text-emerald-400 transition focus:outline-none cursor-pointer"
     >
       <span id="tools-arrow" class="text-[9px] inline-block transition-transform duration-150 group-hover:rotate-180">▾</span>
@@ -26,9 +59,12 @@ const currentPath = Astro.url.pathname;
     <!-- Sub-menu drawer -->
     <div 
       id="tools-dropdown" 
-      class="absolute left-0 top-full pt-1 hidden group-hover:block z-50 min-w-[140px]"
+      class="absolute left-0 top-full pt-1 hidden group-hover:block z-50 min-w-[150px]"
     >
-      <div class="bg-slate-950/95 border border-slate-800 rounded p-1 shadow-2xl backdrop-blur font-mono text-xs">
+      <div class="bg-slate-950/95 border border-slate-800 rounded p-1 shadow-2xl backdrop-blur font-mono text-xs space-y-0.5">
+        <a href="/homelab/docs" class="block px-2 py-1.5 text-slate-400 hover:text-emerald-400 hover:bg-slate-900 rounded transition">
+          ▸ docs
+        </a>
         <a href="/tools/hash" class="block px-2 py-1.5 text-slate-400 hover:text-emerald-400 hover:bg-slate-900 rounded transition">
           ▸ hash_tool
         </a>
@@ -36,43 +72,84 @@ const currentPath = Astro.url.pathname;
     </div>
   </div>
 
+  <a href="/socials" class={`hover:text-emerald-400 transition ${currentPath === '/socials' ? 'text-emerald-400 font-bold' : ''}`}>[socials]</a>
   <a href="/resume" class={`hover:text-emerald-400 transition ${currentPath === '/resume' ? 'text-emerald-400 font-bold' : ''}`}>[resume]</a>
-  <a href="/contact" class={`hover:text-emerald-400 transition ${currentPath === '/contact' ? 'text-emerald-400 font-bold' : ''}`}>[contact]</a>
+
+  <!-- Contact with Legal Dropdown -->
+  <div class="relative group inline-flex items-center" id="contact-nav-group">
+    <a 
+      href="/contact" 
+      class={`hover:text-emerald-400 transition py-1 ${currentPath === '/contact' || currentPath === '/terms' || currentPath === '/privacy' ? 'text-emerald-400 font-bold' : ''}`}
+    >
+      [contact]
+    </a>
+    <button 
+      type="button" 
+      id="contact-toggle-btn" 
+      aria-label="Toggle legal and contact menu" 
+      class="px-1 py-1 text-slate-500 hover:text-emerald-400 transition focus:outline-none cursor-pointer"
+    >
+      <span id="contact-arrow" class="text-[9px] inline-block transition-transform duration-150 group-hover:rotate-180">▾</span>
+    </button>
+
+    <!-- Sub-menu drawer -->
+    <div 
+      id="contact-dropdown" 
+      class="absolute right-0 sm:left-0 sm:right-auto top-full pt-1 hidden group-hover:block z-50 min-w-[165px]"
+    >
+      <div class="bg-slate-950/95 border border-slate-800 rounded p-1 shadow-2xl backdrop-blur font-mono text-xs space-y-0.5">
+        <a href="/terms" class={`block px-2 py-1.5 rounded transition ${currentPath === '/terms' ? 'text-emerald-400 bg-slate-900' : 'text-slate-400 hover:text-emerald-400 hover:bg-slate-900'}`}>
+          ▸ terms_&_eula
+        </a>
+        <a href="/privacy" class={`block px-2 py-1.5 rounded transition ${currentPath === '/privacy' ? 'text-emerald-400 bg-slate-900' : 'text-slate-400 hover:text-emerald-400 hover:bg-slate-900'}`}>
+          ▸ privacy_policy
+        </a>
+      </div>
+    </div>
+  </div>
 </nav>
 
 <script>
-  function setupNavToggle() {
-    const btn = document.getElementById('tools-toggle-btn');
-    const menu = document.getElementById('tools-dropdown');
-    const arrow = document.getElementById('tools-arrow');
-    const group = document.getElementById('homelab-nav-group');
+  function setupNavMenus() {
+    const menus = [
+      { btnId: 'portfolio-toggle-btn', menuId: 'portfolio-dropdown', arrowId: 'portfolio-arrow', groupId: 'portfolio-nav-group' },
+      { btnId: 'tools-toggle-btn', menuId: 'tools-dropdown', arrowId: 'tools-arrow', groupId: 'homelab-nav-group' },
+      { btnId: 'contact-toggle-btn', menuId: 'contact-dropdown', arrowId: 'contact-arrow', groupId: 'contact-nav-group' }
+    ];
 
-    if (!btn || !menu || !arrow || !group) return;
+    menus.forEach(({ btnId, menuId, arrowId, groupId }) => {
+      const btn = document.getElementById(btnId);
+      const menu = document.getElementById(menuId);
+      const arrow = document.getElementById(arrowId);
+      const group = document.getElementById(groupId);
 
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const isVisible = !menu.classList.contains('hidden') && !menu.classList.contains('group-hover:block');
-      
-      if (isVisible) {
-        menu.classList.add('hidden');
-        menu.classList.remove('block');
-        arrow.classList.remove('rotate-180');
-      } else {
-        menu.classList.remove('hidden');
-        menu.classList.add('block');
-        arrow.classList.add('rotate-180');
-      }
-    });
+      if (!btn || !menu || !arrow || !group) return;
 
-    document.addEventListener('click', (e) => {
-      if (!group.contains(e.target as Node)) {
-        menu.classList.add('hidden');
-        menu.classList.remove('block');
-        arrow.classList.remove('rotate-180');
-      }
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isVisible = menu.classList.contains('block') && !menu.classList.contains('hidden');
+        
+        if (isVisible) {
+          menu.classList.add('hidden');
+          menu.classList.remove('block');
+          arrow.classList.remove('rotate-180');
+        } else {
+          menu.classList.remove('hidden');
+          menu.classList.add('block');
+          arrow.classList.add('rotate-180');
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!group.contains(e.target as Node)) {
+          menu.classList.add('hidden');
+          menu.classList.remove('block');
+          arrow.classList.remove('rotate-180');
+        }
+      });
     });
   }
 
-  setupNavToggle();
-  document.addEventListener('astro:after-swap', setupNavToggle);
+  setupNavMenus();
+  document.addEventListener('astro:after-swap', setupNavMenus);
 </script>

@@ -1,0 +1,238 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Dashboard Icons CDN (homarr-labs/dashboard-icons SVGs)
+const ICON_BASE = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg";
+
+// Primary channels: Twitch and YouTube first, followed by Discord community
+const primaryLinks = [
+  {
+    id: "twitch-link-card",
+    title: "Watch on Twitch",
+    handle: "twitch.tv/niightgamez",
+    url: "https://twitch.tv/niightgamez",
+    icon: `${ICON_BASE}/twitch.svg`,
+    brandGlow: "group-hover:border-purple-500/80 group-hover:shadow-[0_0_25px_rgba(168,85,247,0.3)]",
+    badgeGlow: "from-purple-500/20 via-slate-900 to-purple-950/40",
+    isTwitch: true
+  },
+  {
+    title: "YouTube Channel & VODs",
+    handle: "youtube.com/@niightgamez",
+    url: "https://youtube.com/@niightgamez",
+    icon: `${ICON_BASE}/youtube.svg`,
+    brandGlow: "group-hover:border-rose-500/80 group-hover:shadow-[0_0_25px_rgba(244,63,94,0.3)]",
+    badgeGlow: "from-rose-500/20 via-slate-900 to-rose-950/40"
+  },
+  {
+    title: "Discord Community",
+    handle: "discord.gg/jYWKxAGVcx",
+    url: "/discord",
+    icon: `${ICON_BASE}/discord.svg`,
+    brandGlow: "group-hover:border-[#5865F2]/80 group-hover:shadow-[0_0_25px_rgba(88,101,242,0.3)]",
+    badgeGlow: "from-[#5865F2]/20 via-slate-900 to-[#5865F2]/30"
+  },
+  {
+    title: "GitHub Projects & Labs",
+    handle: "github.com/NiightGamez",
+    url: "https://github.com/NiightGamez",
+    icon: `${ICON_BASE}/github.svg`,
+    brandGlow: "group-hover:border-emerald-500/80 group-hover:shadow-[0_0_25px_rgba(168,85,247,0.3)]",
+    badgeGlow: "from-emerald-500/20 via-slate-900 to-emerald-950/40"
+  },
+  {
+    title: "Professional LinkedIn",
+    handle: "linkedin.com/in/michaelvoorhies",
+    url: "https://linkedin.com/in/michaelvoorhies",
+    icon: `${ICON_BASE}/linkedin.svg`,
+    brandGlow: "group-hover:border-sky-500/80 group-hover:shadow-[0_0_25px_rgba(14,165,233,0.3)]",
+    badgeGlow: "from-sky-500/20 via-slate-900 to-sky-950/40"
+  }
+];
+
+// Direct shortcuts into your site/homelab services
+const quickLinks = [
+  { title: "Photography Showcase", url: "/photos", icon: `${ICON_BASE}/immich.svg` },
+  { title: "Homelab Architecture", url: "/homelab", icon: `${ICON_BASE}/proxmox.svg` },
+  { title: "Portfolio & Case Studies", url: "/portfolio", icon: `${ICON_BASE}/visual-studio-code.svg` },
+  { title: "Live Status Dashboard", url: "https://status.mvoorhies.com", icon: `${ICON_BASE}/uptime-kuma.svg`, external: true }
+];
+---
+
+<BaseLayout title="Links & Socials | Michael Voorhies" currentPage="socials">
+  <div class="relative max-w-md mx-auto py-2 sm:py-6 px-2 flex flex-col items-center">
+    
+    <!-- Ambient Animated Background Gradients -->
+    <div class="absolute -top-12 -left-20 w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl pointer-events-none animate-mesh-1"></div>
+    <div class="absolute top-44 -right-20 w-72 h-72 bg-purple-600/15 rounded-full blur-3xl pointer-events-none animate-mesh-2"></div>
+    <div class="absolute -bottom-10 left-10 w-60 h-60 bg-sky-500/15 rounded-full blur-3xl pointer-events-none animate-mesh-1"></div>
+
+    <!-- Profile & Identity Card -->
+    <div class="text-center mb-7 flex flex-col items-center relative z-10">
+      
+      <!-- Animated Conic Gradient Ring around Avatar -->
+      <div class="relative mb-3.5 group">
+        <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-[2px] overflow-hidden flex items-center justify-center shadow-xl shadow-emerald-950/40">
+          <div class="absolute inset-[-100%] bg-[conic-gradient(from_0deg,#10b981,#06b6d4,#a855f7,#10b981)] animate-[spin_8s_linear_infinite]"></div>
+          <div class="relative w-full h-full rounded-full overflow-hidden bg-slate-950 p-1">
+            <img 
+              src="/favicon.png" 
+              alt="Michael Voorhies" 
+              class="w-full h-full object-cover rounded-full"
+            />
+          </div>
+        </div>
+        <span 
+          id="avatar-status-dot"
+          class="absolute bottom-1 right-2 w-4 h-4 bg-emerald-400 border-[3px] border-slate-950 rounded-full" 
+          title="Online"
+        ></span>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-emerald-400 via-teal-200 to-purple-400 bg-clip-text text-transparent animate-gradient-shift">
+        Michael Voorhies
+      </h1>
+      <p class="text-xs sm:text-sm text-slate-400 font-mono mt-0.5">
+        @NiightGamez &bull; mvoorhies.com
+      </p>
+      <p class="text-xs text-slate-400/90 max-w-xs mx-auto mt-2 leading-relaxed">
+        Content creator, systems tinkerer &amp; homelab enthusiast. Direct links to live streams, repos, and platforms.
+      </p>
+    </div>
+
+    <!-- Centered Stacked Action Buttons -->
+    <div class="w-full space-y-3 mb-8 relative z-10">
+      {primaryLinks.map((item) => (
+        <a
+          id={item.id}
+          href={item.url}
+          target={item.url.startsWith("http") ? "_blank" : "_self"}
+          rel={item.url.startsWith("http") ? "noopener noreferrer" : ""}
+          class={`group relative flex items-center w-full px-4 py-3.5 bg-slate-900/80 backdrop-blur-md border border-slate-800/90 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] ${item.brandGlow}`}
+        >
+          <!-- Subtle Inner Hover Gradient -->
+          <div class={`absolute inset-0 rounded-2xl bg-gradient-to-r ${item.badgeGlow} opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none`}></div>
+
+          <!-- Dashboard App Icon -->
+          <div class="w-10 h-10 rounded-xl bg-slate-950/90 border border-slate-800/80 flex items-center justify-center p-2 shrink-0 group-hover:scale-105 transition-transform relative z-10">
+            <img src={item.icon} alt={item.title} class="w-5 h-5 object-contain" loading="lazy" />
+          </div>
+
+          <!-- Centered Title & Handle -->
+          <div class="flex-1 text-center px-3 min-w-0 relative z-10">
+            <div 
+              id={item.isTwitch ? "twitch-title-text" : undefined}
+              class="font-medium text-sm text-slate-100 group-hover:text-white transition-colors truncate"
+            >
+              {item.title}
+            </div>
+            <div 
+              id={item.isTwitch ? "twitch-subtitle-text" : undefined}
+              class="text-[11px] font-mono text-slate-500 group-hover:text-slate-300 transition-colors truncate"
+            >
+              {item.handle}
+            </div>
+          </div>
+
+          <!-- Action / Status Indicator -->
+          <div class="w-8 shrink-0 flex justify-end items-center relative z-10">
+            {item.isTwitch ? (
+              <span id="twitch-status-indicator" class="flex items-center justify-center">
+                <span class="text-slate-600 group-hover:text-slate-300 transition text-sm">↗</span>
+              </span>
+            ) : (
+              <span class="text-slate-600 group-hover:text-slate-300 transition text-sm">
+                ↗
+              </span>
+            )}
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Website Shortcuts Strip -->
+    <div class="w-full pt-4 border-t border-slate-800/80 relative z-10">
+      <div class="text-[11px] font-mono uppercase tracking-wider text-slate-500 text-center mb-3">
+        From The Server
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        {quickLinks.map((q) => (
+          <a
+            href={q.url}
+            target={q.external ? "_blank" : "_self"}
+            rel={q.external ? "noopener noreferrer" : ""}
+            class="flex items-center gap-2.5 p-2.5 bg-slate-900/60 hover:bg-slate-900/90 border border-slate-800/80 hover:border-slate-700 rounded-xl transition group text-left backdrop-blur-sm"
+          >
+            <div class="w-7 h-7 rounded-lg bg-slate-950 flex items-center justify-center p-1.5 shrink-0 border border-slate-800/60">
+              <img src={q.icon} alt={q.title} class="w-full h-full object-contain" loading="lazy" />
+            </div>
+            <span class="text-xs font-medium text-slate-300 group-hover:text-emerald-400 truncate">
+              {q.title}
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Comms Link -->
+    <div class="mt-8 text-center relative z-10">
+      <a
+        href="/contact"
+        class="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-emerald-400 transition"
+      >
+        <span>Looking for business or collab inquiries?</span>
+        <span class="underline">Say hello &rarr;</span>
+      </a>
+    </div>
+
+  </div>
+</BaseLayout>
+
+<script>
+  async function checkTwitchLive() {
+    const channel = "niightgamez";
+    const card = document.getElementById("twitch-link-card");
+    const title = document.getElementById("twitch-title-text");
+    const subtitle = document.getElementById("twitch-subtitle-text");
+    const indicator = document.getElementById("twitch-status-indicator");
+    const avatarDot = document.getElementById("avatar-status-dot");
+
+    if (!card || !title || !subtitle || !indicator) return;
+
+    try {
+      const res = await fetch(`https://decapi.me/twitch/uptime/${channel}`);
+      if (!res.ok) return;
+
+      const text = (await res.text()).trim();
+      const isLive = text && !text.toLowerCase().includes("offline");
+
+      if (isLive) {
+        title.textContent = "🔴 LIVE NOW ON TWITCH";
+        title.className = "font-bold text-sm text-purple-200 group-hover:text-white transition-colors truncate";
+        
+        subtitle.textContent = `Streaming for ${text}`;
+        subtitle.className = "text-[11px] font-mono text-purple-400 font-semibold truncate";
+
+        card.className = "group relative flex items-center w-full px-4 py-3.5 bg-purple-950/40 border-2 border-purple-500 rounded-2xl transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_0_25px_rgba(168,85,247,0.4)]";
+
+        indicator.innerHTML = `
+          <span class="relative flex h-3 w-3">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3 w-3 bg-purple-500"></span>
+          </span>
+        `;
+
+        if (avatarDot) {
+          avatarDot.className = "absolute bottom-1 right-2 w-4 h-4 bg-purple-500 border-[3px] border-slate-950 rounded-full animate-pulse";
+          avatarDot.title = "Live on Twitch";
+        }
+      }
+    } catch {
+      // Fallback to normal offline state
+    }
+  }
+
+  checkTwitchLive();
+  document.addEventListener("astro:after-swap", checkTwitchLive);
+</script>
